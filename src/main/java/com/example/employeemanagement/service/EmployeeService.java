@@ -3,45 +3,42 @@ package com.example.employeemanagement.service;
 import com.example.employeemanagement.exception.EmployeeNotFoundException;
 import com.example.employeemanagement.model.Employee;
 import com.example.employeemanagement.repository.EmployeeRepository;
-import org.slf4j.LoggerFactory;
-import org.slf4j.Logger;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class EmployeeService {
-    private static final Logger logger = LoggerFactory.getLogger(EmployeeService.class);
 
     private final EmployeeRepository employeeRepository;
 
-    public EmployeeService(EmployeeRepository employeeRepository){
-        this.employeeRepository = employeeRepository;
-    }
-
-    public List<Employee> getAllEmployees(){
+    public List<Employee> getAllEmployees() {
         try {
             return employeeRepository.findAll();
-        } catch (Exception exception){
-            logger.error("Error while getting all employees", exception);
+        } catch (Exception exception) {
+            log.error("Error while getting all employees", exception);
             throw exception;
         }
     }
 
-    public Employee getEmployeeById(Long id){
+    public Employee getEmployeeById(Long id) {
         return employeeRepository.findById(id)
                 .orElseThrow(() -> {
-                    logger.warn("Employee not found with id: {}", id);
+                    log.warn("Employee not found with id: {}", id);
                     return new EmployeeNotFoundException(id);
                 });
     }
 
-    public Employee addEmployee(Employee employee){
-        try{
+    public Employee addEmployee(Employee employee) {
+        try {
             employee.setId(null);
             return employeeRepository.save(employee);
-        } catch (Exception exception){
-            logger.error("Error while adding employee", exception);
+        } catch (Exception exception) {
+            log.error("Error while adding employee", exception);
             throw exception;
         }
     }
@@ -58,7 +55,7 @@ public class EmployeeService {
         } catch (EmployeeNotFoundException exception) {
             throw exception;
         } catch (Exception exception) {
-            logger.error("Error while updating employee with id: {}", id, exception);
+            log.error("Error while updating employee with id: {}", id, exception);
             throw exception;
         }
     }
@@ -70,9 +67,8 @@ public class EmployeeService {
         } catch (EmployeeNotFoundException exception) {
             throw exception;
         } catch (Exception exception) {
-            logger.error("Error while deleting employee with id: {}", id, exception);
+            log.error("Error while deleting employee with id: {}", id, exception);
             throw exception;
         }
     }
-
 }

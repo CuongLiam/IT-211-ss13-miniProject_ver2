@@ -1,20 +1,19 @@
 package com.example.employeemanagement.aspect;
 
+import lombok.extern.slf4j.Slf4j;
+import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Aspect
 @Component
+@Slf4j
 public class LoggingAspect {
 
-    private static final Logger logger = LoggerFactory.getLogger(LoggingAspect.class);
-
     @Before("execution(* com.example.employeemanagement.controller..*(..))")
-    public void logBeforeControllerMethod(org.aspectj.lang.JoinPoint joinPoint) {
-        logger.info("AOP Before - Calling method: {}", joinPoint.getSignature().getName());
+    public void logBeforeControllerMethod(JoinPoint joinPoint) {
+        log.info("AOP Before - Calling method: {}", joinPoint.getSignature().getName());
     }
 
     @AfterReturning(
@@ -23,9 +22,9 @@ public class LoggingAspect {
     )
     public void logAfterReturningServiceMethod(Object result) {
         if (result != null) {
-            logger.info("AOP AfterReturning - Service returned: {}", result);
+            log.info("AOP AfterReturning - Service returned: {}", result);
         } else {
-            logger.info("AOP AfterReturning - Service returned void/null");
+            log.info("AOP AfterReturning - Service returned void/null");
         }
     }
 
@@ -38,7 +37,7 @@ public class LoggingAspect {
         long endTime = System.currentTimeMillis();
         long duration = endTime - startTime;
 
-        logger.info(
+        log.info(
                 "AOP Around - Method {} executed in {} ms",
                 proceedingJoinPoint.getSignature().getName(),
                 duration
